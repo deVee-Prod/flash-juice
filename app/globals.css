@@ -1,13 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap');
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
 
 body {
   background: #000;
   color: #fff;
-  font-family: 'Heebo', sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* ── Drifting Grid Background ── */
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.fj-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 0;
+  outline: none;
+}
+.fj-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.fj-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* ── Drifting Grid Background (untouched ENTER splash) ── */
 .bg-drift-container {
   position: fixed;
   inset: 0;
@@ -69,7 +104,6 @@ body {
 }
 .bg-drift-cell img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ── Tool Header ── */
 .header-menu-btn {
   background-color: transparent !important;
   color: rgba(255, 255, 255, 0.8) !important;
