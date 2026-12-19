@@ -346,7 +346,7 @@ export default function FlashJuiceApp() {
 
   return (
     <div
-      className="relative z-10 min-h-[100dvh] bg-[#000000] text-[#f4f4f6] flex flex-col"
+      className="relative z-10 h-[100dvh] bg-black text-[#f4f4f6] flex flex-col overflow-hidden"
       dir="ltr"
     >
       <input
@@ -364,7 +364,7 @@ export default function FlashJuiceApp() {
 
       <section
         aria-label="Flash Juice Audio Speed & Reverb Studio"
-        className="h-[100dvh] min-h-[600px] w-full flex flex-col pt-[72px] px-3 pb-3 sm:px-5 sm:pb-5"
+        className="h-[100dvh] w-full flex flex-col pt-[72px] px-3 pb-3 sm:px-5 sm:pb-5"
       >
         <div
           onDragOver={(e) => {
@@ -730,59 +730,6 @@ export default function FlashJuiceApp() {
           )}
         </div>
       </section>
-
-      {/* Discreet Below-the-Fold SEO & Specs Strip */}
-      <footer className="w-full bg-[#000000] border-t border-white/[0.07] px-6 py-14 sm:px-10">
-        <div className="max-w-5xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-400/90 mb-2">
-                01 · Clean Tape Resampling
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                Sped Up &amp; Nightcore Ready
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                True varispeed resampling shifts speed and pitch smoothly together just like analog tape — zero metallic stretching artifacts for TikTok and Reels edits.
-              </p>
-            </div>
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-400/90 mb-2">
-                02 · Slowed + Reverb Studio
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                Stereo Reverb &amp; Warm Bass
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Built-in stereo convolution reverb, warm low-shelf boost, and a transparent brickwall limiter keep your slowed or sped-up masters punchy and clip-free.
-              </p>
-            </div>
-            <div className="p-5 rounded-[6px] bg-[#060609] border border-white/[0.08]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-400/90 mb-2">
-                03 · Private &amp; Offline
-              </div>
-              <h2 className="text-[15px] font-medium text-white mb-1.5">
-                100% In-Browser WAV Export
-              </h2>
-              <p className="text-[12px] text-white/45 leading-relaxed">
-                Unreleased demos never touch a server. Everything decodes, previews, and renders to 16-bit stereo WAV locally inside your browser.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/35">
-            <span>Flash Juice — Free Sped Up &amp; Slowed + Reverb Utility by deVee Studio</span>
-            <a
-              href="https://www.devee-music.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50 hover:text-orange-400 transition-colors"
-            >
-              More Free Tools at devee-music.com →
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
