@@ -391,40 +391,33 @@ export default function FlashJuiceApp() {
 
           {!isActive ? (
             /* ─────────────── UPLOAD STATE ─────────────── */
-            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-10">
-              <div className="px-2.5 py-1 rounded-[4px] bg-[#040407]/80 border border-white/[0.11] text-[10px] sm:text-[11px] text-white/60 tracking-wide mb-5">
-                <span className="text-orange-400 mr-1.5">•</span>
-                Sped Up · Nightcore · Slowed + Reverb
-              </div>
+            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-sm.webp"
+                alt="Flash Juice"
+                width={48}
+                height={48}
+                decoding="async"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover mb-4 select-none"
+              />
 
-              <h1 className="text-[32px] sm:text-[52px] md:text-[58px] font-medium tracking-[-0.035em] leading-[1.05] text-white max-w-[700px]">
-                <span className="hidden sm:inline">
-                  Sped Up &amp; Slowed Tracks
-                  <br />
-                  in One{' '}
-                  <span className="font-editorial font-normal text-[58px] md:text-[66px] tracking-normal text-orange-50">
-                    Drop
-                  </span>
-                </span>
-                <span className="sm:hidden">
-                  Sped Up &amp; Slowed
-                  <br />
-                  in One{' '}
-                  <span className="font-editorial font-normal text-[38px] tracking-normal text-orange-50">
-                    Drop
-                  </span>
+              <h1 className="text-[32px] sm:text-[50px] md:text-[56px] font-medium tracking-[-0.035em] leading-[1.06] text-white">
+                Flash{' '}
+                <span className="font-editorial font-normal text-[38px] sm:text-[56px] md:text-[64px] tracking-normal text-orange-50">
+                  Juice
                 </span>
               </h1>
 
-              <p className="mt-3.5 text-[12px] sm:text-[14px] text-white/45 max-w-[450px] leading-relaxed">
-                Tape-accurate speed, lush stereo reverb, instant A/B preview, and studio WAV export — 100% private in browser.
+              <p className="mt-2.5 text-[12px] sm:text-[14px] text-white/45 max-w-[290px] sm:max-w-[380px] leading-snug">
+                Sped up, nightcore &amp; slowed + reverb.
               </p>
 
               <button
                 type="button"
                 disabled={isLoadingFile}
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-7 px-6 py-2.5 rounded-[5px] bg-[#f97316] hover:bg-[#fb923c] active:bg-[#ea580c] text-black text-[13px] font-semibold tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-60 flex items-center gap-2"
+                className="mt-6 px-6 py-2.5 rounded-[5px] bg-[#f97316] hover:bg-[#fb923c] active:bg-[#ea580c] text-black text-[13px] font-semibold tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-60 flex items-center gap-2"
               >
                 {isLoadingFile ? (
                   <>
@@ -436,10 +429,8 @@ export default function FlashJuiceApp() {
                 )}
               </button>
 
-              <p className="mt-4 font-mono text-[10px] tracking-[0.14em] uppercase text-white/30">
-                {isDraggingFile
-                  ? 'Drop audio file to open studio'
-                  : 'MP3 · WAV · M4A · FLAC · OGG — or drop anywhere'}
+              <p className="mt-3.5 font-mono text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase text-white/30">
+                {isDraggingFile ? 'Drop audio to open' : 'MP3 · WAV · M4A · FLAC'}
               </p>
 
               {errorMsg && (
@@ -527,37 +518,37 @@ export default function FlashJuiceApp() {
               {/* Center Stage: Live Numeric Readout + Interactive Waveform Scrubber */}
               <div className="flex-1 flex flex-col items-center justify-center min-h-0 max-w-3xl w-full mx-auto">
                 {/* Big Crisp Architectural Readout */}
-                <div className="flex items-baseline justify-center gap-4 sm:gap-7 mb-5 sm:mb-7">
+                <div className="flex items-baseline justify-center gap-3 sm:gap-7 mb-5 sm:mb-7">
                   <div className="text-center">
-                    <div className="font-mono text-[44px] sm:text-[64px] font-semibold tracking-[-0.04em] leading-none text-white">
+                    <div className="font-mono text-[36px] sm:text-[64px] font-semibold tracking-[-0.04em] leading-none text-white">
                       {effectiveSpeed.toFixed(2)}
-                      <span className="text-orange-400 text-[28px] sm:text-[40px] ml-0.5">×</span>
+                      <span className="text-orange-400 text-[22px] sm:text-[40px] ml-0.5">×</span>
                     </div>
-                    <div className="mt-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-white/40">
-                      Tape Speed
+                    <div className="mt-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-white/40">
+                      Speed
                     </div>
                   </div>
 
-                  <div className="w-px h-10 bg-white/10 self-center" />
+                  <div className="w-px h-9 bg-white/10 self-center" />
 
                   <div className="text-center">
-                    <div className="font-mono text-[22px] sm:text-[32px] font-medium tracking-[-0.02em] leading-none text-white/90">
+                    <div className="font-mono text-[18px] sm:text-[32px] font-medium tracking-[-0.02em] leading-none text-white/90">
                       {semitones >= 0 ? `+${semitones.toFixed(1)}` : semitones.toFixed(1)}
-                      <span className="text-[12px] sm:text-[15px] text-white/45 ml-1">st</span>
+                      <span className="text-[11px] sm:text-[15px] text-white/45 ml-0.5">st</span>
                     </div>
-                    <div className="mt-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-white/40">
-                      Pitch Shift
+                    <div className="mt-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-white/40">
+                      Pitch
                     </div>
                   </div>
 
-                  <div className="w-px h-10 bg-white/10 self-center" />
+                  <div className="w-px h-9 bg-white/10 self-center" />
 
                   <div className="text-center">
-                    <div className="font-mono text-[22px] sm:text-[32px] font-medium tracking-[-0.02em] leading-none text-white/90">
+                    <div className="font-mono text-[18px] sm:text-[32px] font-medium tracking-[-0.02em] leading-none text-white/90">
                       {Math.round((isBypassed ? 0 : reverb) * 100)}
-                      <span className="text-[12px] sm:text-[15px] text-white/45 ml-0.5">%</span>
+                      <span className="text-[11px] sm:text-[15px] text-white/45 ml-0.5">%</span>
                     </div>
-                    <div className="mt-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-white/40">
+                    <div className="mt-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-white/40">
                       Reverb
                     </div>
                   </div>
@@ -626,13 +617,13 @@ export default function FlashJuiceApp() {
               {/* Bottom Sharp Control Dock (Desktop + Mobile unified responsive layout) */}
               <div className="w-full max-w-3xl mx-auto rounded-[6px] bg-[#0b0b0f]/95 border border-white/[0.11] p-3 sm:p-4 space-y-3">
                 {/* Row 1: 1-Click Presets */}
-                <div className="grid grid-cols-5 gap-1 sm:gap-1.5 text-[10px] sm:text-[11px]">
+                <div className="grid grid-cols-5 gap-1 sm:gap-1.5 text-[9px] sm:text-[11px]">
                   {JUICE_PRESETS.map((p) => (
                     <button
                       key={p.id}
                       type="button"
                       onClick={() => applyPreset(p)}
-                      className={`py-1.5 px-1 sm:px-2.5 rounded-[4px] font-medium transition-colors cursor-pointer truncate ${
+                      className={`py-1.5 px-0.5 sm:px-2.5 rounded-[4px] font-medium transition-colors cursor-pointer truncate ${
                         activePreset === p.id && !isBypassed
                           ? 'bg-orange-500/20 text-orange-300 border border-orange-400/40'
                           : 'bg-white/[0.03] text-white/50 hover:text-white border border-white/[0.06]'
