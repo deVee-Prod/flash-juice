@@ -27,9 +27,9 @@ const SITE_URL = "https://flash-juice.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Flash Juice — Free Sped Up, Nightcore & Slowed + Reverb Maker Online | deVee",
+  title: "Flash Juice — Sped Up, Nightcore & Slowed + Reverb | deVee",
   description:
-    "Create sped up, nightcore, and slowed + reverb versions of any song instantly in your browser. Tape-accurate speed & pitch, stereo reverb, live A/B waveform player, and free WAV export.",
+    "Make sped up, nightcore, and slowed + reverb tracks online free. Tape-accurate speed & pitch, stereo reverb, live A/B waveform player, and instant WAV export.",
   keywords: [
     "sped up song maker",
     "slowed and reverb maker",
@@ -79,38 +79,68 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://flash-juice.devee-music.com/#website",
+      "name": "deVee Music",
+      "alternateName": "Flash Juice by deVee",
+      "url": "https://flash-juice.devee-music.com/"
+    },
+    {
       "@type": "SoftwareApplication",
-      name: "Flash Juice",
-      url: SITE_URL,
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "Any (Web Browser)",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      description:
-        "Free browser-based sped up, nightcore, and slowed + reverb audio creator with waveform scrubbing, stereo reverb, and WAV export.",
-      creator: { "@type": "Organization", name: "deVee Studio", url: "https://www.devee-music.com" },
+      "@id": "https://flash-juice.devee-music.com/#app",
+      "name": "Flash Juice",
+      "url": "https://flash-juice.devee-music.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires modern HTML5 browser",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Make sped up, nightcore, and slowed + reverb tracks online free. Tape-accurate speed & pitch, stereo reverb, live A/B waveform player, and instant WAV export.",
+      "featureList": [
+        "1-click Sped Up, Nightcore, and Slowed + Reverb presets",
+        "Analog tape-style varispeed pitch and tempo control",
+        "Stereo reverb, bass boost, and live A/B waveform player",
+        "Supports MP3, WAV, M4A, and FLAC with free 16-bit WAV export",
+        "100% private client-side Web Audio processing with zero uploads"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "deVee Music",
+        "url": "https://www.devee-music.com/"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "deVee Studio",
+        "url": "https://www.devee-music.com"
+      }
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
+      "@id": "https://flash-juice.devee-music.com/#faq",
+      "mainEntity": [
         {
           "@type": "Question",
-          name: "How do I make a TikTok sped up or slowed + reverb version of my song?",
-          acceptedAnswer: {
+          "name": "How do I make a TikTok sped up or slowed + reverb version of my song?",
+          "acceptedAnswer": {
             "@type": "Answer",
-            text: "Upload your MP3, WAV, or M4A to Flash Juice, choose a 1-click preset like Sped Up, Nightcore, or Slowed + Reverb, adjust speed/reverb/bass while listening live, and export a 16-bit WAV file.",
-          },
+            "text": "Upload your MP3, WAV, M4A, or FLAC to Flash Juice, choose a 1-click preset like Sped Up, Nightcore, or Slowed + Reverb, fine-tune speed, reverb, and bass while listening live, and export a studio 16-bit WAV file."
+          }
         },
         {
           "@type": "Question",
-          name: "Are my unreleased songs uploaded to a server?",
-          acceptedAnswer: {
+          "name": "Are my unreleased songs uploaded to a server?",
+          "acceptedAnswer": {
             "@type": "Answer",
-            text: "No. Flash Juice runs 100% locally in your browser using Web Audio API so your tracks stay completely private.",
-          },
-        },
-      ],
-    },
-  ],
+            "text": "No. Flash Juice runs 100% locally inside your browser using the Web Audio API so your audio files never leave your device."
+          }
+        }
+      ]
+    }
+  ]
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
