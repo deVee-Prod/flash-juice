@@ -27,7 +27,7 @@ const SITE_URL = "https://flash-juice.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Flash Juice — Sped Up, Nightcore & Slowed + Reverb | deVee",
+  title: "Flash Juice — Free Sped Up, Nightcore & Slowed + Reverb",
   description:
     "Make sped up, nightcore, and slowed + reverb tracks online free. Tape-accurate speed & pitch, stereo reverb, live A/B waveform player, and instant WAV export.",
   keywords: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Flash Juice by deVee",
+    siteName: "Flash Juice",
     title: "Flash Juice — Free Sped Up & Slowed + Reverb Song Maker",
     description:
       "Turn any MP3 or WAV into a clean sped-up, nightcore, or slowed + reverb version with instant waveform preview and studio WAV export.",
